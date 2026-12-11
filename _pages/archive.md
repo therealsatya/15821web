@@ -6,7 +6,7 @@ description: Posters and YouTube videos of final demos from previous classes
 nav: true
 ---
 
-Go to: [2015](#2015)&nbsp;&nbsp;[2016](#2016)&nbsp;&nbsp;[2017](#2017)&nbsp;&nbsp;[2018](#2018)&nbsp;&nbsp;[2019](#2019)&nbsp;&nbsp;[2020](#2020)&nbsp;&nbsp;[2021](#2021)&nbsp;&nbsp;[2022](#2022)&nbsp;&nbsp;[2023](#2023)&nbsp;&nbsp;[2024](#2024)&nbsp;&nbsp;[2025](#2025)
+Go to: [2015](#2015)&nbsp;&nbsp;[2016](#2016)&nbsp;&nbsp;[2017](#2017)&nbsp;&nbsp;[2018](#2018)&nbsp;&nbsp;[2019](#2019)&nbsp;&nbsp;[2020](#2020)&nbsp;&nbsp;[2021](#2021)&nbsp;&nbsp;[2022](#2022)&nbsp;&nbsp;[2023](#2023)&nbsp;&nbsp;[2024](#2024)&nbsp;&nbsp;[2025](#2025)&nbsp;&nbsp;[2026](#2026)
 
 ### <a name="2015">December 1, 2015</a>
 
@@ -1437,3 +1437,79 @@ connectivity.  Mobile devices now integrate stronger on-device
 accelerators, suggesting that these workloads might no longer require
 offloading.  This project aims to validate this hypothesis for
 OpenRTiST.
+
+### <a name="2026">December 1, 2026</a>
+
+**<span style="color: crimson;">4. Forensic Scene Reconstruction from Crowd-Sourced Images</span>** ([Poster](../assets/POSTERS/2026-project-04-poster-lin-cheng.pdf), [Video](https://youtu.be/r-OiTq5VqdM))<br>
+Students:  Guying Lin and Xinhao Cheng&nbsp;&nbsp;&nbsp; Mentors: Babu Pillai
+
+Imagine a scene of some accident or unusual event.  Random bystanders
+snap images of the scene from random positions using their cell phone
+cameras.  Using these images, can we reconstruct a full 3D rendering
+of the scene?  Advances in generative AI models, such as VGGT, show
+that it is indeed possible to generate plausible 3D point clouds that
+fit well with one or more 2D images.  How accurate are such
+reconstructions?  Are they sufficient for forensic purposes, such as
+measuring distances between scene objects or asserting which objects
+are colinear with each other?  The goal of this project is to build a
+3d scene reconstruction cloud service that takes multiple
+crowd-sourced images of a scene and produces a 3D representation using
+VGGT or other advanced AI model.  We will evaluate the accuracy of the
+3D reconstruction with respect to metrics that may be important in
+forensics (e.g., sizes, distances, relative positions, co-linearity,
+etc.).  A final live demo of the system may involve an artificial
+scene, with visualization of the 3D reconstruction and accuracy of the
+generated models.
+
+**<span style="color: crimson;">5. A Memory-Assist Wearable on Sinfonia</span>** ([Poster](../assets/POSTERS/2026-project-04-poster-lin-cheng.pdf), [Video](https://youtu.be/SiCfyKo4c68))<br>
+Students:   Chloe Zhu and Glenda Tan&nbsp;&nbsp;&nbsp; Mentors: Jan Harkes
+
+A small camera wearable that helps you remember: when you look at
+something familiar but can't quite recall the context, it whispers it
+to you. The device captures short bursts of video and audio, and a
+personal-memory pipeline — speech-to-text, a vision-language model,
+and retrieval over past captures — decides when the current view
+matches something from the past, then plays a brief synthesized-voice
+reminder.
+
+No wearable can run that stack on its own, so the project is built on
+top of Sinfonia, our tiered edge orchestration system that discovers
+nearby cloudlets and deploys backends where the application needs
+them. The wearable (Tier 3 client) requests STT, vision-language,
+embedding, and TTS services; Sinfonia's cloud orchestrator (Tier 1)
+uses live cloudlet metrics (Tier 2) to place, redeploy, and expire
+those backends as the device moves between cloudlets.
+
+Deliverables: a working prototype on Raspberry Pi class hardware,
+Sinfonia backend recipes for the memory pipeline, a companion app for
+searching and reviewing captured memories, and measurements of recall
+latency, and robustness to cloudlet handoffs.
+
+**<span style="color: crimson;">6. Search-and-Rescue Drone Missions on Hawk</span>** ([Poster](../assets/POSTERS/2026-project-04-poster-lin-cheng.pdf), [Video]( https://youtu.be/BzhelYvHCjE))<br>
+Students:   Hamza El Alaoui&nbsp;&nbsp;&nbsp; Mentors: Jan Harkes
+
+A search-and-rescue mission: a fleet of small drones sweeps a
+wilderness area looking for beacons, but each drone has only a few
+dozen kilobits of uplink to a mission control that can label a handful
+of candidates. The mission must be frugal: pick the frames that earn
+their bits, let labels flow back to retrain the onboard models, and
+fly back over regions the model was uncertain about.  The mission runs
+on Hawk, our bandwidth-frugal active-learning system: a home station
+labels the small set of candidates scouts choose to send, and
+retrained models are redistributed to the scouts. Here each Hawk scout
+is a drone — the model runs onboard, the constrained uplink is the
+radio.  Students extend Hawk in two scout-side places: a revisit
+policy that turns each model update into a flight plan over the most
+uncertain regions, and an upload selector that scores candidates by
+information value rather than confidence. The world model is small ---
+a geo-tiled search grid with a beacon ledger and recapture API, all
+headless and dockerized --- and the experiment is a single question:
+at a fixed bandwidth budget, can the mission discover all beacons,
+versus stock Hawk and bounded above by oracle data?
+
+Deliverables: a working Hawk mission (home + drone-scout docker
+containers over a bandwidth-limited link); the search grid as a Hawk
+data-source plugin; configurable scout-side revisit and upload
+policies; a measurement study of time-to-coverage versus bandwidth,
+beacon rarity, and revisit budget; and a demo with the Streamlit
+labeling GUI.

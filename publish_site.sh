@@ -5,9 +5,9 @@ then
     USER="$1"
 fi
 
-#bundle exec jekyll serve
+bundle exec jekyll serve
 
-bundle exec jekyll build
-rsync -av _site/* unix.andrew.cmu.edu:/afs/andrew/course/15/821/www/
+#bundle exec jekyll build
+#rsync -av _site/* unix.andrew.cmu.edu:/afs/andrew/course/15/821/www/
 
 #curl "http://www.andrew.cmu.edu/cgi-bin/publish?FLAG=1&NAME=15-440"
