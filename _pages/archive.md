@@ -1461,7 +1461,7 @@ etc.).  A final live demo of the system may involve an artificial
 scene, with visualization of the 3D reconstruction and accuracy of the
 generated models.
 
-**<span style="color: crimson;">5. A Memory-Assist Wearable on Sinfonia</span>** ([Poster](../assets/POSTERS/2026-project-04-poster-lin-cheng.pdf), [Video](https://youtu.be/SiCfyKo4c68))<br>
+**<span style="color: crimson;">5. A Memory-Assist Wearable on Sinfonia</span>** ([Poster](../assets/POSTERS/2026-project-05-zhu-tan.pdf), [Video](https://youtu.be/SiCfyKo4c68))<br>
 Students:   Chloe Zhu and Glenda Tan&nbsp;&nbsp;&nbsp; Mentors: Jan Harkes
 
 A small camera wearable that helps you remember: when you look at
@@ -1485,7 +1485,7 @@ Sinfonia backend recipes for the memory pipeline, a companion app for
 searching and reviewing captured memories, and measurements of recall
 latency, and robustness to cloudlet handoffs.
 
-**<span style="color: crimson;">6. Search-and-Rescue Drone Missions on Hawk</span>** ([Poster](../assets/POSTERS/2026-project-04-poster-lin-cheng.pdf), [Video]( https://youtu.be/BzhelYvHCjE))<br>
+**<span style="color: crimson;">6. Search-and-Rescue Drone Missions on Hawk</span>** ([Poster](../assets/POSTERS/2026-project-06-elalaoui.pdf), [Video]( https://youtu.be/BzhelYvHCjE))<br>
 Students:   Hamza El Alaoui&nbsp;&nbsp;&nbsp; Mentors: Jan Harkes
 
 A search-and-rescue mission: a fleet of small drones sweeps a
@@ -1513,3 +1513,165 @@ data-source plugin; configurable scout-side revisit and upload
 policies; a measurement study of time-to-coverage versus bandwidth,
 beacon rarity, and revisit budget; and a demo with the Streamlit
 labeling GUI.
+
+**<span style="color: crimson;">7. Exploring Mistake Prevention with Edge Offload</span>** ([Poster](../assets/POSTERS/2026-project-07-chen.pdf), [Video]( https://youtu.be/mu0td23KDIA))<br>
+Students:   Zhibo Chen&nbsp;&nbsp;&nbsp; Mentors: Qifei Dong
+
+Computer vision has been used for decades to inspect human mistakes,
+but inspection often happens after the fact, when the mistake has
+already been made and the cost of undoing it has to be paid. A more
+useful system would watch over the user's shoulder and warn them
+before the mistake becomes irreversible. What makes it challenging is
+that the alert is only useful inside a narrow window: alert too late
+and the mistake is already committed; alert too eagerly and the user
+learns to ignore the system.
+
+The goal of this project is to build a mistake prevention system as an
+edge-native Android application using Gabriel, our offloading
+framework. The setup is a manual sorting task: a workspace with
+several labeled bins and an assortment of small parts, all of which we
+already have in the lab from a previous study. A phone camera watches
+the workspace and offloads frames to a nearby cloudlet, which runs an
+object detector to identify the part in hand and a hand-tracking model
+to infer which bin the hand is moving toward. When the predicted
+destination disagrees with the correct one, the system alerts the user
+while the part is still in the air. You will need to fine-tune a
+detector for the parts (using the CVAT annotation tool), define a
+simple model of the sorting task, and decide when there is enough
+evidence to interrupt.
+
+The systems question at the heart of the project is timing versus
+confidence. You will measure how early your alert fires relative to
+the moment the part is released, and how that compares to the reaction
+time a person needs to react and pull their hand back. You will then
+characterize the resulting trade-off and report your findings. This
+project will help you develop skills in real-time computer vision,
+edge-native application development, and the design and evaluation of
+human-in-the-loop systems. You should be familiar with Python and
+Android, and comfortable with basic deep learning.
+
+**<span style="color: crimson;">11. Data Foraging in Disconnected Environments </span>** ([Poster](../assets/POSTERS/2026-project-11-wang-zheng.pdf), [Video]( https://youtu.be/F8pXSoXzrgE))<br>
+Students: Elias Zheng and Yashoditya Watal&nbsp;&nbsp;&nbsp; Mentors: Mihir Bala
+
+Mobile robots often have to cope with network disconnection during
+BVLOS (beyond visual line-of-sight) missions, especially in
+adversarial environments. During disconnected operation, robots must
+rely on their onboard compute modules to process live
+data. Unfortunately, this onboard compute is usually several orders of
+magnitude weaker in both accuracy and recall than cloudlet
+resources. In an ideal world, the robot could offload everything to
+the cloudlet to "check its work", but transmission windows are often
+brief and low bandwidth. In this project, you will design a data
+foraging system that will decide what sensor data to keep and what
+data should be prioritized for sending to the cloudlet once connection
+is restored. You will also benchmark this system on engineered test
+suites to profile its performance.
+
+
+**<span style="color: crimson;">12. GPS-Denied Navigation Using 3D GIS Model </span>** ([Poster](../assets/POSTERS/2026-project-12-woo.pdf), [Video]( https://youtu.be/oYifcNAO4yU))<br>
+Students: Anna Woo&nbsp;&nbsp;&nbsp; Mentors: Anthony Chen
+
+Drones rely heavily on GPS for global localization, but GPS can become
+unreliable in urban or adversarial environments due to interference or
+jamming. Existing alternatives such as visual-inertial odometry (VIO)
+suffer from accumulated drift, while SLAM can provide accurate
+localization but requires substantial computation and does not
+inherently provide global coordinates. There are approaches that can
+align locally generated maps with georeferenced 3D GIS models, but
+they depend on powerful cloudlets and reliable network connectivity.
+
+In this project, you will explore a lightweight approach for GPS- and
+network-denied navigation using precomputed 3D GIS reference models
+pairing with GPS information. Before flight, virtual reference images
+can be generated from a georeferenced 3D GIS model at known locations
+and viewpoints, and their visual features can be stored in a lookup
+database. During flight, a drone can extract features from its onboard
+camera and match them against this database using modern deep-learning
+feature matchers such as LightGlue to estimate its global position.
+
+You will be provided with the real drone flight streaming data
+(frames+gps) for the project and will not fly the real drone. You will
+investigate how densely the reference model must be sampled, develop
+methods for identifying and rejecting incorrect matches, evaluate
+localization accuracy, and profile the system on resource-constrained
+mobile hardware. The goal is to determine whether this approach can
+provide bounded, moderate-error global localization while remaining
+lightweight enough to run entirely onboard a drone.
+
+Required skills: Python
+
+Learned skills: 
+ - Computer vision, visual localization, feature matching
+ - 3D GIS models, GPS-denied navigation
+ - edge/mobile AI deployment
+
+**<span style="color: crimson;">13. LLM-Assisted Drone Simulator </span>** ([Poster](../assets/POSTERS/2026-project-13-hankin-jiang.pdf), [Video]( https://youtu.be/mE_-uv9KS6I))<br>
+Students: Jack Hankin and Alexander Jiang&nbsp;&nbsp;&nbsp; Mentors: Anthony Chen
+
+Drone simulators play an important role in testing and debugging drone
+software. However, most existing simulators rely on a small set of
+predefined 3D environments. These environments are often synthetic,
+outdated, or difficult to customize, which limits their usefulness for
+testing drones in realistic and changing environments.
+
+In this project, you will build a lightweight drone simulator
+consisting of two main components: a simulated environment and a
+simulated drone driver. For the environment, you will design the
+simulator so that it can work with different 3D GIS models, which are
+becoming increasingly available and frequently updated. Rather than
+being tied to a fixed map, the simulator should be portable across
+different GIS-based 3D scenes. It should also provide APIs for
+creating and modifying objects in the environment. These APIs will be
+exposed to an LLM, allowing users to interact with the simulator
+through natural language and dynamically spawn or modify objects in
+the scene. For the drone driver, you will create a simulated drone
+that can move within the 3D environment. You will be provided with an
+existing drone-driver interface that defines the commands and
+functionality the simulated driver must support.
+
+This project is intended to be a lightweight simulator, so it will not
+model detailed flight physics or physical interactions. However, the
+simulated drone should provide basic perception capabilities, such as
+generating camera observations from the virtual environment.
+
+Required skills:
+ - Basic computer graphics
+ - Basic understanding of drone systems
+
+Learned skills:
+ - 3D programming
+ - LLM for interactive scene generation
+ - Simulated drone architecture
+
+
+
+**<span style="color: crimson;">15. Personalized, Few-Shot Sound Recognition for Deaf and Hard-of-Hearing Users</span>** ([Poster](../assets/POSTERS/2026-project-15-pevida-liu.pdf), [Video]( https://youtu.be/l_78AJjoQ40))<br>
+Students: Nadia Pevida and Susan Liu&nbsp;&nbsp;&nbsp; Mentors: Aditya Chanana
+
+Generic sound classifiers can detect broad categories like "doorbell"
+or "siren," but real environments are full of sounds that only matter
+to one person, such as the specific chime of their own doorbell, the
+beep of their stove timer, or a family member calling their name from
+another room. In this project, students will build a sound recognition
+system that personalizes to a user's environment on-device, learning
+to recognize their specific sounds from just a handful of examples,
+without sending audio off the device.
+
+The project will culminate in an Android app: users enroll sounds
+through the app, and the final demo will show live, on-device
+recognition and alerting on a real phone. Students will design a model
+that supports fast few-shot adaptation on constrained
+hardware. Students will determine how much enrollment effort to ask of
+a user, ensuring that false positives are low. Continual adaptation to
+changing sounds and always-on background listening are natural stretch
+goals.
+
+Students will gain experience with few-shot and on-device learning,
+build a real Android app under real battery and background-processing
+constraints, and practice designing cognitive-assistance technology.
+
+Required skills: 
+ - Python
+ - ML fundamentals
+ - interest in on-device ML and Android development
+
