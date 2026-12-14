@@ -1440,7 +1440,7 @@ OpenRTiST.
 
 ### <a name="2026">December 1, 2026</a>
 
-**<span style="color: crimson;">4. Forensic Scene Reconstruction from Crowd-Sourced Images</span>** ([Poster](../assets/POSTERS/2026-project-04-poster-lin-cheng.pdf), [Video](https://youtu.be/r-OiTq5VqdM))<br>
+**<span style="color: crimson;">4. Forensic Scene Reconstruction from Crowd-Sourced Images</span>** ([Poster](../assets/POSTERS/2026-project-04-lin-cheng.pdf), [Video](https://youtu.be/r-OiTq5VqdM))<br>
 Students:  Guying Lin and Xinhao Cheng&nbsp;&nbsp;&nbsp; Mentors: Babu Pillai
 
 Imagine a scene of some accident or unusual event.  Random bystanders
